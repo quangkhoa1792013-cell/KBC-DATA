@@ -1,0 +1,197 @@
+import { useState, useCallback } from 'react';
+import { useFileManager } from '@/hooks/useFileManager';
+import {
+  Sidebar,
+  FileGrid,
+  InfoPanel,
+  Breadcrumbs,
+  SearchBar,
+  RenameDialog,
+  CreateFolderDialog,
+} from './index';
+import { toast } from 'sonner';
+
+export const FileManager = () => {
+  const fileManager = useFileManager();
+  const [showRenameDialog, setShowRenameDialog] = useState(false);
+  const [showCreateFolderDialog, setShowCreateFolderDialog] = useState(false);
+  const [renameTargetId, setRenameTargetId] = useState<string | null>(null);
+
+  const currentFiles = fileManager.getCurrentFiles();
+  const breadcrumbs = fileManager.getBreadcrumbs();
+  const folderTree = fileManager.getFolderTree();
+  const selectedFile = fileManager.getSelectedFile();
+
+  /**
+   * Handle file upload
+   */
+  const handleUploadFile = useCallback(
+    async (file: File) => {
+      const result = await fileManager.uploadFile(file);
+      if (result.success) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.error || 'Lỗi tải lên');
+      }
+    },
+    [fileManager]
+  );
+
+  /**
+   * Handle file/folder context menu actions
+   */
+  const handleContextMenu = useCallback(
+    (fileId: string, action: string) => {
+      const file = fileManager.state.files.find((f) => f.id === fileId);
+      if (!file) return;
+
+      switch (action) {
+        case 'view':
+          if (file.type === 'file' && file.thumbnailUrl) {
+            window.open(file.contentBase64 || file.thumbnailUrl, '_blank');
+          } else {
+            fileManager.selectFile(fileId);
+          }
+          break;
+
+        case 'download':
+          if (file.type === 'file' && file.contentBase64) {
+            const link = document.createElement('a');
+            link.href = file.contentBase64;
+            link.download = file.name + file.extension;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            toast.success(`Đã tải "${file.name}${file.extension}"`);
+          }
+          break;
+
+        case 'rename':
+          setRenameTargetId(fileId);
+          setShowRenameDialog(true);
+          break;
+
+        case 'delete':
+          const result = fileManager.deleteItem(fileId);
+          if (result.success) {
+            toast.success(result.message);
+          } else {
+            toast.error(result.error);
+          }
+          break;
+
+        case 'details':
+          fileManager.selectFile(fileId);
+          break;
+      }
+    },
+    [fileManager]
+  );
+
+  /**
+   * Handle rename confirm
+   */
+  const handleRenameConfirm = useCallback(
+    (newName: string) => {
+      if (renameTargetId) {
+        const result = fileManager.renameItem(renameTargetId, newName);
+        if (result.success) {
+          toast.success(result.message);
+        } else {
+          toast.error(result.error);
+        }
+        setShowRenameDialog(false);
+        setRenameTargetId(null);
+      }
+    },
+    [fileManager, renameTargetId]
+  );
+
+  /**
+   * Handle create folder confirm
+   */
+  const handleCreateFolderConfirm = useCallback(
+    (folderName: string) => {
+      const result = fileManager.createFolder(folderName);
+      if (result.success) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.error);
+      }
+      setShowCreateFolderDialog(false);
+    },
+    [fileManager]
+  );
+
+  const renameTarget = renameTargetId
+    ? fileManager.state.files.find((f) => f.id === renameTargetId)
+    : null;
+
+  return (
+    <div className="flex h-screen bg-background">
+      {/* Sidebar - 20% */}
+      <div className="w-1/5 min-w-64 max-w-80 flex flex-col bg-sidebar">
+        <Sidebar
+          folders={folderTree}
+          onFolderClick={fileManager.navigateToFolder}
+          onUploadFile={handleUploadFile}
+          onCreateFolder={() => setShowCreateFolderDialog(true)}
+          currentFolderId={fileManager.currentFolderId}
+          getChildFolders={fileManager.getChildFolders}
+        />
+      </div>
+
+      {/* Main Content - 60% */}
+      <div className="flex-1 flex flex-col">
+        {/* Breadcrumbs */}
+        <Breadcrumbs items={breadcrumbs} onNavigate={fileManager.navigateToFolder} />
+
+        {/* Search & Sort */}
+        <SearchBar
+          searchQuery={fileManager.searchQuery}
+          onSearchChange={fileManager.setSearchQuery}
+          sortBy={fileManager.sortBy}
+          onSortChange={fileManager.setSortBy}
+        />
+
+        {/* File Grid */}
+        <div className="flex-1 overflow-y-auto">
+          <FileGrid
+            files={currentFiles}
+            selectedFileId={fileManager.selectedFileId}
+            onSelectFile={fileManager.selectFile}
+            onOpenFolder={fileManager.navigateToFolder}
+            onContextMenu={handleContextMenu}
+          />
+        </div>
+      </div>
+
+      {/* Info Panel - 20% (slide-in from right) */}
+      <InfoPanel
+        file={selectedFile || null}
+        onClose={() => fileManager.selectFile(null)}
+        onSaveNotes={fileManager.updateNotes}
+      />
+
+      {/* Dialogs */}
+      {renameTarget && (
+        <RenameDialog
+          isOpen={showRenameDialog}
+          currentName={renameTarget.name}
+          extension={renameTarget.extension}
+          onConfirm={handleRenameConfirm}
+          onCancel={() => {
+            setShowRenameDialog(false);
+            setRenameTargetId(null);
+          }}
+        />
+      )}
+
+      <CreateFolderDialog
+        isOpen={showCreateFolderDialog}
+        onConfirm={handleCreateFolderConfirm}
+        onCancel={() => setShowCreateFolderDialog(false)}
+      />
+    </div>
+  );
+};
