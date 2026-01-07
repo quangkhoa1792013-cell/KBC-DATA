@@ -80,7 +80,7 @@ const FolderNode = ({
             />
           </button>
         ) : (
-          <div className="w-5" /> {/* Spacer */}
+          <div className="w-5" />
         )}
 
         {/* Folder Icon */}
