@@ -1,0 +1,183 @@
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Calendar, HardDrive, Tag } from 'lucide-react';
+import { FileItem } from '@/types/fileManager';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { formatFileSize } from '@/utils/fileUtils';
+
+interface InfoPanelProps {
+  file: FileItem | null;
+  onClose: () => void;
+  onSaveNotes: (fileId: string, notes: string) => void;
+}
+
+export const InfoPanel = ({ file, onClose, onSaveNotes }: InfoPanelProps) => {
+  const [notes, setNotes] = useState('');
+  const [isDirty, setIsDirty] = useState(false);
+
+  useEffect(() => {
+    if (file) {
+      setNotes(file.notes || '');
+      setIsDirty(false);
+    }
+  }, [file]);
+
+  const handleSaveNotes = () => {
+    if (file) {
+      onSaveNotes(file.id, notes);
+      setIsDirty(false);
+    }
+  };
+
+  const handleNotesChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setNotes(e.target.value);
+    setIsDirty(true);
+  };
+
+  const formatDate = (timestamp: number) => {
+    return new Date(timestamp).toLocaleString('vi-VN');
+  };
+
+  return (
+    <AnimatePresence>
+      {file && (
+        <>
+          {/* Overlay */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/20 z-40"
+          />
+
+          {/* Panel */}
+          <motion.div
+            initial={{ x: 400, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 400, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            className="fixed right-0 top-0 bottom-0 w-80 bg-card border-l border-border shadow-lg z-50 flex flex-col"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between p-4 border-b border-border">
+              <h2 className="font-semibold text-foreground">Chi tiết tệp</h2>
+              <button
+                onClick={onClose}
+                className="p-1 hover:bg-accent rounded transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {/* File Preview */}
+              {file.type === 'file' && file.thumbnailUrl && (
+                <div className="w-full h-32 rounded border border-border overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                  <img
+                    src={file.thumbnailUrl}
+                    alt={file.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+
+              {/* File Name */}
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">
+                  📝 Tên tệp
+                </label>
+                <p className="text-sm text-foreground font-medium break-all">
+                  {file.name}
+                  {file.extension}
+                </p>
+              </div>
+
+              {/* File Type */}
+              <div>
+                <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
+                  <Tag className="h-3 w-3" />
+                  Loại tệp
+                </label>
+                <p className="text-sm text-foreground">
+                  {file.type === 'folder'
+                    ? 'Thư mục'
+                    : file.extension
+                      ? file.extension.slice(1).toUpperCase()
+                      : 'Không xác định'}
+                </p>
+              </div>
+
+              {/* File Size */}
+              {file.type === 'file' && (
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
+                    <HardDrive className="h-3 w-3" />
+                    Kích thước
+                  </label>
+                  <p className="text-sm text-foreground">{formatFileSize(file.size)}</p>
+                </div>
+              )}
+
+              {/* Modified Date */}
+              <div>
+                <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
+                  <Calendar className="h-3 w-3" />
+                  Ngày sửa đổi
+                </label>
+                <p className="text-sm text-foreground">{formatDate(file.modifiedAt)}</p>
+              </div>
+
+              {/* MIME Type */}
+              {file.type === 'file' && file.mimeType && (
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">
+                    MIME Type
+                  </label>
+                  <p className="text-xs text-muted-foreground break-all font-mono">
+                    {file.mimeType}
+                  </p>
+                </div>
+              )}
+
+              {/* Notes */}
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-2">
+                  📋 Ghi chú
+                </label>
+                <Textarea
+                  value={notes}
+                  onChange={handleNotesChange}
+                  placeholder="Thêm ghi chú về tệp này..."
+                  className="min-h-24 text-xs resize-none"
+                />
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-border flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onClose}
+                className="flex-1 text-xs"
+              >
+                Đóng
+              </Button>
+              <Button
+                size="sm"
+                onClick={handleSaveNotes}
+                disabled={!isDirty}
+                className="flex-1 text-xs"
+              >
+                Lưu ghi chú
+              </Button>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+};
