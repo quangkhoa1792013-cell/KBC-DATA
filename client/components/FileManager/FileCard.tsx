@@ -97,15 +97,15 @@ export const FileCard = ({
         </div>
 
         {/* Info Footer */}
-        <div className="p-2 border-t border-border bg-card">
+        <div className={`p-2 border-t bg-card ${isFolder ? 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30' : 'border-border'}`}>
           <p
-            className="text-xs font-semibold text-foreground truncate"
+            className={`text-xs font-semibold truncate ${isFolder ? 'text-blue-700 dark:text-blue-300' : 'text-foreground'}`}
             title={file.name + file.extension}
           >
             {displayName}
           </p>
-          <p className="text-xs text-muted-foreground">
-            {file.type === 'folder' ? '📁 Thư mục' : formatFileSize(file.size)}
+          <p className={`text-xs ${isFolder ? 'text-blue-600 dark:text-blue-400 font-semibold' : 'text-muted-foreground'}`}>
+            {isFolder ? '📂 Thư mục (Double-click để mở)' : formatFileSize(file.size)}
           </p>
         </div>
       </div>
