@@ -26,6 +26,7 @@ export const FileCard = ({
 }: FileCardProps) => {
   const displayName = truncateFileName(file.name + file.extension, 20);
   const { icon, color } = getFileIcon(file.extension);
+  const isFolder = file.type === 'folder';
 
   return (
     <motion.div
@@ -34,16 +35,24 @@ export const FileCard = ({
       onClick={() => onSelect(file.id)}
       onDoubleClick={() => onDoubleClick(file.id)}
       className={`
-        relative group rounded-2xl border-2 overflow-hidden cursor-pointer
+        relative group rounded-2xl border-2 overflow-hidden
         transition-all duration-200 bg-card
+        ${isFolder ? 'cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-950/30' : 'cursor-default'}
         ${selected ? 'border-blue-500 shadow-lg' : 'border-border hover:border-blue-400'}
       `}
+      title={isFolder ? 'Double-click để mở thư mục' : file.name + file.extension}
     >
       {/* File Content Container */}
       <div className="flex flex-col h-40 w-full">
         {/* Preview Area */}
-        <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700 relative overflow-hidden">
-          {file.thumbnailUrl ? (
+        <div className={`flex-1 flex items-center justify-center relative overflow-hidden ${
+          isFolder
+            ? 'bg-gradient-to-br from-blue-100 to-blue-50 dark:from-blue-950 dark:to-blue-900'
+            : 'bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700'
+        }`}>
+          {isFolder ? (
+            <div className="text-6xl">📁</div>
+          ) : file.thumbnailUrl ? (
             <img
               src={file.thumbnailUrl}
               alt={file.name}
