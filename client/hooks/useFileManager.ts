@@ -39,6 +39,7 @@ export const useFileManager = () => {
       };
       setState({ ...state, files: [sampleFolder] });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /**
