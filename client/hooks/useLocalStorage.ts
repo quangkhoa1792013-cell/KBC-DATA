@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 /**
  * Custom hook for localStorage with type safety
@@ -7,13 +7,14 @@ import { useState, useEffect, useCallback } from 'react';
  * @returns [value, setValue] tuple like useState
  */
 export const useLocalStorage = <T>(key: string, initialValue: T): [T, (value: T) => void] => {
+  // Initialize state with a function to run only once
   const [storedValue, setStoredValue] = useState<T>(() => {
-    try {
-      const item = typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
-      if (item) {
-        return JSON.parse(item);
-      }
+    if (typeof window === 'undefined') {
       return initialValue;
+    }
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
     } catch (error) {
       console.error(`Error reading from localStorage [${key}]:`, error);
       return initialValue;
