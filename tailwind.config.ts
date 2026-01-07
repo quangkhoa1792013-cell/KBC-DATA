@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      borderRadius: {
+        '2xl': '1rem',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
