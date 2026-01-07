@@ -1,0 +1,105 @@
+import { motion } from 'framer-motion';
+import { FileItem } from '@/types/fileManager';
+import { truncateFileName, getFileIcon, formatFileSize } from '@/utils/fileUtils';
+import { MoreVertical } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
+interface FileCardProps {
+  file: FileItem;
+  selected: boolean;
+  onSelect: (fileId: string) => void;
+  onDoubleClick: (fileId: string) => void;
+  onContextMenu: (fileId: string, action: string) => void;
+}
+
+export const FileCard = ({
+  file,
+  selected,
+  onSelect,
+  onDoubleClick,
+  onContextMenu,
+}: FileCardProps) => {
+  const displayName = truncateFileName(file.name + file.extension, 20);
+  const { icon, color } = getFileIcon(file.extension);
+
+  return (
+    <motion.div
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.2 }}
+      onClick={() => onSelect(file.id)}
+      onDoubleClick={() => onDoubleClick(file.id)}
+      className={`
+        relative group rounded-2xl border-2 overflow-hidden cursor-pointer
+        transition-all duration-200 bg-card
+        ${selected ? 'border-blue-500 shadow-lg' : 'border-border hover:border-blue-400'}
+      `}
+    >
+      {/* File Content Container */}
+      <div className="flex flex-col h-40 w-full">
+        {/* Preview Area */}
+        <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700 relative overflow-hidden">
+          {file.thumbnailUrl ? (
+            <img
+              src={file.thumbnailUrl}
+              alt={file.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className={`text-5xl ${color}`}>{icon}</div>
+          )}
+
+          {/* Context Menu */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button className="p-1 rounded bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 shadow">
+                <MoreVertical className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {file.type === 'file' && (
+                <>
+                  <DropdownMenuItem onClick={() => onContextMenu(file.id, 'view')}>
+                    Xem
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => onContextMenu(file.id, 'download')}>
+                    Tải về
+                  </DropdownMenuItem>
+                </>
+              )}
+              <DropdownMenuItem onClick={() => onContextMenu(file.id, 'rename')}>
+                Đổi tên
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onContextMenu(file.id, 'details')}>
+                Chi tiết
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => onContextMenu(file.id, 'delete')}
+                className="text-red-600 dark:text-red-400"
+              >
+                Xóa
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        {/* Info Footer */}
+        <div className="p-2 border-t border-border bg-card">
+          <p
+            className="text-xs font-semibold text-foreground truncate"
+            title={file.name + file.extension}
+          >
+            {displayName}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {file.type === 'folder' ? '📁 Thư mục' : formatFileSize(file.size)}
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
