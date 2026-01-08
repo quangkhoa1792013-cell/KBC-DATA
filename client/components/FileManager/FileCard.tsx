@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
 import { FileItem } from '@/types/fileManager';
 import { truncateFileName, getFileIcon, formatFileSize, getFileType } from '@/utils/fileUtils';
-import { MoreVertical } from 'lucide-react';
+import { MoreVertical, MessageSquare } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 
 interface FileCardProps {
@@ -72,6 +73,21 @@ export const FileCard = ({
             <div className={`text-5xl ${color}`}>{icon}</div>
           )}
 
+          {/* Tooltip and Context Menu */}
+          {file.notes && (
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 backdrop-blur-sm rounded-xl flex items-center p-3 pointer-events-none">
+              <div className="text-white text-xs line-clamp-4">
+                <p className="font-semibold mb-1 flex items-center gap-1">
+                  <MessageSquare className="h-3 w-3" /> Ghi chú
+                </p>
+                <p className="text-gray-200">{file.notes}</p>
+                {file.notes.length > 100 && (
+                  <p className="text-gray-400 italic mt-1">... Nhấn Chi tiết để xem hết</p>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Context Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -88,6 +104,7 @@ export const FileCard = ({
                   <DropdownMenuItem onClick={() => onContextMenu(file.id, 'download')}>
                     Tải về
                   </DropdownMenuItem>
+                  <DropdownMenuSeparator />
                 </>
               )}
               <DropdownMenuItem onClick={() => onContextMenu(file.id, 'rename')}>
@@ -96,6 +113,7 @@ export const FileCard = ({
               <DropdownMenuItem onClick={() => onContextMenu(file.id, 'details')}>
                 Chi tiết
               </DropdownMenuItem>
+              <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => onContextMenu(file.id, 'delete')}
                 className="text-red-600 dark:text-red-400"
