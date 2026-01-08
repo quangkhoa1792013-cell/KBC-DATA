@@ -134,8 +134,12 @@ export const FileManager = () => {
     : null;
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
+    // Only accept drops from OS (files), not from within web
+    if (e.dataTransfer.types.includes('Files')) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = 'copy';
+    }
   };
 
   const handleDrop = useCallback(
@@ -143,8 +147,9 @@ export const FileManager = () => {
       e.preventDefault();
       e.stopPropagation();
 
+      // Only accept files from OS, not from within web
       const files = e.dataTransfer.files;
-      if (files) {
+      if (files && files.length > 0) {
         for (let i = 0; i < files.length; i++) {
           await handleUploadFile(files[i]);
         }
