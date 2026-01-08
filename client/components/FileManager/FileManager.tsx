@@ -72,11 +72,17 @@ export const FileManager = () => {
           break;
 
         case 'delete':
-          const result = fileManager.deleteItem(fileId);
-          if (result.success) {
-            toast.success(result.message);
-          } else {
-            toast.error(result.error);
+          if (confirm('Bạn chắc chắn muốn xóa?')) {
+            const result = fileManager.deleteItem(fileId);
+            if (result.success) {
+              toast.success(result.message);
+              // Clear selection if deleted file was selected
+              if (fileManager.selectedFileId === fileId) {
+                fileManager.selectFile(null);
+              }
+            } else {
+              toast.error(result.error);
+            }
           }
           break;
 
