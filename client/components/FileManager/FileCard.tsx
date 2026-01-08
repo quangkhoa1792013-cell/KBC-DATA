@@ -62,7 +62,7 @@ export const FileCard = ({
             : 'bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700'
         }`}>
           {isFolder ? (
-            <div className="text-6xl">📁</div>
+            <div className="text-8xl">📁</div>
           ) : file.thumbnailUrl ? (
             <img
               src={file.thumbnailUrl}
