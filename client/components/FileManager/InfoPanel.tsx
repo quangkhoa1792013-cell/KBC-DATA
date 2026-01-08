@@ -10,9 +10,10 @@ interface InfoPanelProps {
   file: FileItem | null;
   onClose: () => void;
   onSaveNotes: (fileId: string, notes: string) => void;
+  allFiles?: FileItem[];
 }
 
-export const InfoPanel = ({ file, onClose, onSaveNotes }: InfoPanelProps) => {
+export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPanelProps) => {
   const [notes, setNotes] = useState('');
   const [isDirty, setIsDirty] = useState(false);
 
@@ -38,6 +39,22 @@ export const InfoPanel = ({ file, onClose, onSaveNotes }: InfoPanelProps) => {
   const formatDate = (timestamp: number) => {
     return new Date(timestamp).toLocaleString('vi-VN');
   };
+
+  /**
+   * Get folder statistics
+   */
+  const getFolderStats = () => {
+    if (!file || file.type !== 'folder') return null;
+
+    const children = allFiles.filter((f) => f.parentId === file.id);
+    const files = children.filter((f) => f.type === 'file');
+    const folders = children.filter((f) => f.type === 'folder');
+    const totalSize = files.reduce((sum, f) => sum + f.size, 0);
+
+    return { files: files.length, folders: folders.length, totalSize };
+  };
+
+  const folderStats = getFolderStats();
 
   return (
     <AnimatePresence>
@@ -110,8 +127,8 @@ export const InfoPanel = ({ file, onClose, onSaveNotes }: InfoPanelProps) => {
                 </p>
               </div>
 
-              {/* File Size */}
-              {file.type === 'file' && (
+              {/* File Size or Folder Stats */}
+              {file.type === 'file' ? (
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
                     <HardDrive className="h-3 w-3" />
@@ -119,7 +136,25 @@ export const InfoPanel = ({ file, onClose, onSaveNotes }: InfoPanelProps) => {
                   </label>
                   <p className="text-sm text-foreground">{formatFileSize(file.size)}</p>
                 </div>
-              )}
+              ) : folderStats ? (
+                <>
+                  <div>
+                    <label className="block text-xs font-semibold text-muted-foreground mb-1">
+                      📊 Thống kê
+                    </label>
+                    <p className="text-sm text-foreground">
+                      {folderStats.folders} thư mục · {folderStats.files} tệp
+                    </p>
+                  </div>
+                  <div>
+                    <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
+                      <HardDrive className="h-3 w-3" />
+                      Tổng dung lượng
+                    </label>
+                    <p className="text-sm text-foreground font-semibold">{formatFileSize(folderStats.totalSize)}</p>
+                  </div>
+                </>
+              ) : null}
 
               {/* Modified Date */}
               <div>
