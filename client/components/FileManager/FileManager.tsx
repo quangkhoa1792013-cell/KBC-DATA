@@ -127,8 +127,32 @@ export const FileManager = () => {
     ? fileManager.state.files.find((f) => f.id === renameTargetId)
     : null;
 
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handleDrop = useCallback(
+    async (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const files = e.dataTransfer.files;
+      if (files) {
+        for (let i = 0; i < files.length; i++) {
+          await handleUploadFile(files[i]);
+        }
+      }
+    },
+    [handleUploadFile]
+  );
+
   return (
-    <div className="flex h-screen bg-background">
+    <div
+      className="flex h-screen bg-background"
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+    >
       {/* Sidebar - 20% */}
       <div className="w-1/5 min-w-64 max-w-80 flex flex-col bg-sidebar">
         <Sidebar
@@ -171,6 +195,7 @@ export const FileManager = () => {
         file={selectedFile || null}
         onClose={() => fileManager.selectFile(null)}
         onSaveNotes={fileManager.updateNotes}
+        allFiles={fileManager.state.files}
       />
 
       {/* Dialogs */}
