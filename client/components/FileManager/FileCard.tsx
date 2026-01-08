@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { FileItem } from '@/types/fileManager';
-import { truncateFileName, getFileIcon, formatFileSize } from '@/utils/fileUtils';
+import { truncateFileName, getFileIcon, formatFileSize, getFileType } from '@/utils/fileUtils';
 import { MoreVertical } from 'lucide-react';
 import {
   DropdownMenu,
@@ -26,21 +26,31 @@ export const FileCard = ({
 }: FileCardProps) => {
   const displayName = truncateFileName(file.name + file.extension, 20);
   const { icon, color } = getFileIcon(file.extension);
+  const fileType = file.type === 'folder' ? 'Thư mục' : getFileType(file.extension);
   const isFolder = file.type === 'folder';
+
+  const handleClick = () => {
+    if (isFolder) {
+      // Single click on folder = open
+      onDoubleClick(file.id);
+    } else {
+      // Single click on file = select
+      onSelect(file.id);
+    }
+  };
 
   return (
     <motion.div
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.2 }}
-      onClick={() => onSelect(file.id)}
-      onDoubleClick={() => onDoubleClick(file.id)}
+      onClick={handleClick}
       className={`
         relative group rounded-2xl border-2 overflow-hidden
         transition-all duration-200 bg-card
         ${isFolder ? 'cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-950/30' : 'cursor-default'}
         ${selected ? 'border-blue-500 shadow-lg' : 'border-border hover:border-blue-400'}
       `}
-      title={isFolder ? 'Double-click để mở thư mục' : file.name + file.extension}
+      title={isFolder ? 'Click để mở thư mục, 3 chấm để xem chi tiết' : file.name + file.extension}
     >
       {/* File Content Container */}
       <div className="flex flex-col h-40 w-full">
@@ -105,7 +115,10 @@ export const FileCard = ({
             {displayName}
           </p>
           <p className={`text-xs ${isFolder ? 'text-blue-600 dark:text-blue-400 font-semibold' : 'text-muted-foreground'}`}>
-            {isFolder ? '📂 Thư mục (Double-click để mở)' : formatFileSize(file.size)}
+            {isFolder ? '📂 Thư mục' : fileType}
+          </p>
+          <p className={`text-xs ${isFolder ? 'text-blue-500 dark:text-blue-400' : 'text-muted-foreground'}`}>
+            {isFolder ? 'Click để mở' : formatFileSize(file.size)}
           </p>
         </div>
       </div>
