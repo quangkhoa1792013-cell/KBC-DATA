@@ -70,71 +70,141 @@
 
 ---
 
-## 📂 Cấu Trúc File & Thư Mục
+## 📂 Cấu Trúc File & Thư Mục (Toàn Bộ)
 
 ```
 code/
-├── client/
-│   ├── components/
-│   │   ├── FileManager/
-│   │   │   ├── FileManager.tsx          [CÓ THỂ SỬA]
-│   │   │   ├── Sidebar.tsx              [CÓ THỂ SỬA]
-│   │   │   ├── FileGrid.tsx             [CÓ THỂ SỬA]
-│   │   │   ├── FileCard.tsx             [CÓ THỂ SỬA]
-│   │   │   ├── InfoPanel.tsx            [CÓ THỂ SỬA]
-│   │   │   ├── Breadcrumbs.tsx          [CÓ THỂ SỬA]
-│   │   │   ├── SearchBar.tsx            [CÓ THỂ SỬA]
-│   │   │   ├── FileUpload.tsx           [CÓ THỂ SỬA]
-│   │   │   ├── RenameDialog.tsx         [CÓ THỂ SỬA]
-│   │   │   ├── CreateFolderDialog.tsx   [CÓ THỂ SỬA]
-│   │   │   └── index.ts                 [CÓ THỂ SỬA]
-│   │   ├── ui/                          [KHÔNG SỬA - shadcn/ui components]
-│   │   │   ├── button.tsx
-│   │   │   ├── dialog.tsx
-│   │   │   ├── dropdown-menu.tsx
-│   │   │   ├── input.tsx
-│   │   │   ├── textarea.tsx
-│   │   │   ├── select.tsx
-│   │   │   ├── toast.tsx
-│   │   │   ├── sonner.tsx
-│   │   │   └── [... other UI components]
-│   │   └── [... other components]
-│   ├── hooks/
-│   │   ├── useFileManager.ts            [CÓ THỂ SỬA] - Main state logic
-│   │   ├── useLocalStorage.ts           [CÓ THỂ SỬA] - localStorage hook
-│   │   └── [... other hooks]
-│   ├── types/
-│   │   └── fileManager.ts               [CÓ THỂ SỬA] - TypeScript types
-│   ├── utils/
-│   │   ├── fileUtils.ts                 [CÓ THỂ SỬA] - File operations
-│   │   ├── imageUtils.ts                [CÓ THỬA] - Image handling
-│   │   └── [... other utilities]
-│   ├── pages/
-│   │   ├── Index.tsx                    [CÓ THỂ SỬA] - Homepage (File Manager)
-│   │   └── NotFound.tsx                 [CÓ THỂ SỬA]
-│   ├── App.tsx                          [KHÔNG SỬA] - Router setup
-│   └── global.css                       [CÓ THỂ SỬA] - Tailwind config
 │
-├── server/
-│   ├── index.ts                         [KHÔNG SỬA] - Express server
-│   ├── node-build.mjs                   [KHÔNG SỬA]
-│   └── [... server files]
+├── 📄 AGENTS.md                         [KHÔNG SỬA] - Project guidelines
+├── 📄 README.md                         [TÀI LIỆU - KHÔNG SỬA] - This file
+├── 📄 components.json                   [KHÔNG SỬA] - shadcn config
+├── 📄 index.html                        [KHÔNG SỬA] - Main HTML entry
+├── 📄 netlify.toml                      [KHÔNG SỬA] - Netlify config
+├── 📄 package.json                      [KHÔNG SỬA] - Dependencies list
+├── 📄 pnpm-lock.yaml                    [KHÔNG SỬA] - Dependency lock file
+├── 📄 postcss.config.js                 [KHÔNG SỬA] - PostCSS config
+├── 📄 tailwind.config.ts                [CÓ THỂ SỬA] - Tailwind theme config
+├── 📄 tsconfig.json                     [KHÔNG SỬA] - TypeScript config
+├── 📄 vite.config.server.ts             [KHÔNG SỬA] - Vite server config
+├── 📄 vite.config.ts                    [KHÔNG SỬA] - Vite client config
 │
-├── shared/
-│   └── api.ts                           [KHÔNG SỬA] - Shared types
+├── 📁 client/                           [CÓ THỂ SỬA - Main frontend code]
+│   ├── 📄 App.tsx                       [KHÔNG SỬA] - React Router setup
+│   ├── 📄 global.css                    [CÓ THỂ SỬA] - Global styles & theme
+│   ├── 📄 vite-env.d.ts                 [KHÔNG SỬA] - Vite type definitions
+│   │
+│   ├── 📁 components/                   [UI Components]
+│   │   ├── 📁 FileManager/              [File Manager specific - CÓ THỂ SỬA]
+│   │   │   ├── 📄 FileManager.tsx       [CÓ THỂ SỬA] - Main orchestrator
+│   │   │   ├── 📄 Sidebar.tsx           [CÓ THỂ SỬA] - IDE Tree View
+│   │   │   ├── 📄 FileGrid.tsx          [CÓ THỂ SỬA] - Grid layout
+│   │   │   ├── 📄 FileCard.tsx          [CÓ THỂ SỬA] - File card component
+│   │   │   ├── 📄 InfoPanel.tsx         [CÓ THỂ SỬA] - Details drawer
+│   │   │   ├── 📄 Breadcrumbs.tsx       [CÓ THỂ SỬA] - Path navigation
+│   │   │   ├── 📄 SearchBar.tsx         [CÓ THỂ SỬA] - Search & sort
+│   │   │   ├── 📄 FileUpload.tsx        [CÓ THỂ SỬA] - Upload button
+│   │   │   ├── 📄 RenameDialog.tsx      [CÓ THỂ SỬA] - Rename modal
+│   │   │   ├── 📄 CreateFolderDialog.tsx [CÓ THỂ SỬA] - Create folder modal
+│   │   │   └── 📄 index.ts              [CÓ THỂ SỬA] - Export barrel
+│   │   │
+│   │   └── 📁 ui/                       [shadcn/ui Components - KHÔNG SỬA]
+│   │       ├── 📄 accordion.tsx
+│   │       ├── 📄 alert-dialog.tsx
+│   │       ├── 📄 alert.tsx
+│   │       ├── 📄 aspect-ratio.tsx
+│   │       ├── 📄 avatar.tsx
+│   │       ├── 📄 badge.tsx
+│   │       ├── 📄 breadcrumb.tsx
+│   │       ├── 📄 button.tsx
+│   │       ├── 📄 calendar.tsx
+│   │       ├── 📄 card.tsx
+│   │       ├── 📄 carousel.tsx
+│   │       ├── 📄 chart.tsx
+│   │       ├── 📄 checkbox.tsx
+│   │       ├── 📄 collapsible.tsx
+│   │       ├── 📄 command.tsx
+│   │       ├── 📄 context-menu.tsx
+│   │       ├── 📄 dialog.tsx
+│   │       ├── 📄 drawer.tsx
+│   │       ├── 📄 dropdown-menu.tsx
+│   │       ├── 📄 form.tsx
+│   │       ├── 📄 hover-card.tsx
+│   │       ├── 📄 input-otp.tsx
+│   │       ├── 📄 input.tsx
+│   │       ├── 📄 label.tsx
+│   │       ├── 📄 menubar.tsx
+│   │       ├── 📄 navigation-menu.tsx
+│   │       ├── 📄 pagination.tsx
+│   │       ├── 📄 popover.tsx
+│   │       ├── 📄 progress.tsx
+│   │       ├── 📄 radio-group.tsx
+│   │       ├── 📄 resizable.tsx
+│   │       ├── 📄 scroll-area.tsx
+│   │       ├── 📄 select.tsx
+│   │       ├── 📄 separator.tsx
+│   │       ├── 📄 sheet.tsx
+│   │       ├── 📄 sidebar.tsx
+│   │       ├── 📄 skeleton.tsx
+│   │       ├── 📄 slider.tsx
+│   │       ├── 📄 sonner.tsx
+│   │       ├── 📄 switch.tsx
+│   │       ├── 📄 table.tsx
+│   │       ├── 📄 tabs.tsx
+│   │       ├── 📄 textarea.tsx
+│   │       ├── 📄 toast.tsx
+│   │       ├── 📄 toaster.tsx
+│   │       ├── 📄 toggle-group.tsx
+│   │       ├── 📄 toggle.tsx
+│   │       ├── 📄 tooltip.tsx
+│   │       └── 📄 use-toast.ts
+│   │
+│   ├── 📁 hooks/                        [React Hooks]
+│   │   ├── 📄 useFileManager.ts         [CÓ THỂ SỬA] - File manager logic
+│   │   ├── 📄 useLocalStorage.ts        [CÓ THỂ SỬA] - localStorage hook
+│   │   ├── 📄 use-mobile.tsx            [KHÔNG SỬA]
+│   │   └── 📄 use-toast.ts              [KHÔNG SỬA]
+│   │
+│   ├── 📁 types/                        [TypeScript Types]
+│   │   └── 📄 fileManager.ts            [CÓ THỂ SỬA] - File system types
+│   │
+│   ├── 📁 utils/                        [Utility Functions]
+│   │   ├── 📄 fileUtils.ts              [CÓ THỂ SỬA] - File operations
+│   │   ├── 📄 imageUtils.ts             [CÓ THỂ SỬA] - Image handling
+│   │   ├── 📄 utils.ts                  [KHÔNG SỬA] - Helper functions
+│   │   └── 📄 utils.spec.ts             [KHÔNG SỬA] - Unit tests
+│   │
+│   ├── 📁 lib/                          [Libraries]
+│   │   ├── 📄 utils.ts                  [KHÔNG SỬA]
+│   │   └── 📄 utils.spec.ts             [KHÔNG SỬA]
+│   │
+│   └── 📁 pages/                        [Page Components]
+│       ├── 📄 Index.tsx                 [CÓ THỂ SỬA] - Homepage
+│       └── 📄 NotFound.tsx              [CÓ THỂ SỬA] - 404 page
 │
-├── public/
-│   └── [... static assets]
+├── 📁 server/                           [Backend - Express]
+│   ├── 📄 index.ts                      [KHÔNG SỬA] - Express server entry
+│   ├── 📄 node-build.ts                 [KHÔNG SỬA] - Build script
+│   │
+│   └── 📁 routes/                       [API Routes - KHÔNG SỬA]
+│       └── 📄 demo.ts                   [KHÔNG SỬA] - Demo endpoint
 │
-├── tailwind.config.ts                   [CÓ THỂ SỬA]
-├── tsconfig.json                        [KHÔNG SỬA]
-├── vite.config.ts                       [KHÔNG SỬA]
-├── vite.config.server.ts                [KHÔNG SỬA]
-├── package.json                         [KHÔNG SỬA]
-├── pnpm-lock.yaml                       [KHÔNG SỬA]
-├── postcss.config.js                    [KHÔNG SỬA]
-└── README.md                            [TÀI LIỆU - KHÔNG SỬA]
+├── 📁 shared/                           [Shared Code - Client & Server]
+│   └── 📄 api.ts                        [KHÔNG SỬA] - Shared types/interfaces
+│
+├── 📁 public/                           [Static Assets]
+│   ├── 📄 favicon.ico                   [KHÔNG SỬA]
+│   ├── 📄 placeholder.svg               [KHÔNG SỬA]
+│   └── 📄 robots.txt                    [KHÔNG SỬA]
+│
+└── 📁 netlify/                          [Netlify Functions]
+    └── 📁 functions/
+        └── 📄 api.ts                    [KHÔNG SỬA] - Netlify serverless
 ```
+
+### **Tóm Tắt Cấu Trúc**
+- **Tổng số file**: 101+ files
+- **CÓ THỂ SỬA**: 18 files (Components, Hooks, Utils, Types, CSS)
+- **KHÔNG SỬA**: 83+ files (shadcn/ui, config, server, etc.)
 
 ---
 
