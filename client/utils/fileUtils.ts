@@ -36,39 +36,83 @@ export const formatFileSize = (bytes: number): string => {
 /**
  * Determine file type/category based on extension
  * @param extension - File extension (e.g., ".cpp", ".jpg", ".py")
- * @returns File type category
+ * @returns Detailed file type name
  */
 export const getFileType = (extension: string): string => {
   const ext = extension.toLowerCase();
 
-  // Image types
-  if (['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'].includes(ext)) {
-    return 'Image';
+  // Code types - specific languages
+  const codeTypes: Record<string, string> = {
+    '.py': 'Python',
+    '.js': 'JavaScript',
+    '.ts': 'TypeScript',
+    '.tsx': 'TSX (React)',
+    '.jsx': 'JSX (React)',
+    '.cpp': 'C++',
+    '.c': 'C',
+    '.h': 'C Header',
+    '.java': 'Java',
+    '.php': 'PHP',
+    '.rb': 'Ruby',
+    '.go': 'Go',
+    '.rs': 'Rust',
+    '.html': 'HTML',
+    '.css': 'CSS',
+    '.scss': 'SCSS',
+    '.json': 'JSON',
+    '.xml': 'XML',
+    '.yaml': 'YAML',
+    '.yml': 'YAML',
+  };
+
+  if (codeTypes[ext]) {
+    return codeTypes[ext];
   }
 
-  // Code types
-  if (['.py', '.js', '.ts', '.tsx', '.jsx', '.cpp', '.c', '.h', '.java', '.php', '.rb', '.go', '.rust', '.rs', '.html', '.css', '.scss', '.json', '.xml', '.yaml', '.yml'].includes(ext)) {
-    return 'Code';
+  // Image types
+  if (['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'].includes(ext)) {
+    return 'Image File';
   }
 
   // Document types
-  if (['.pdf', '.doc', '.docx', '.txt', '.md', '.xls', '.xlsx', '.ppt', '.pptx'].includes(ext)) {
-    return 'Document';
+  const documentTypes: Record<string, string> = {
+    '.pdf': 'PDF Document',
+    '.doc': 'Word Document',
+    '.docx': 'Word Document',
+    '.txt': 'Text File',
+    '.md': 'Markdown',
+    '.xls': 'Excel Spreadsheet',
+    '.xlsx': 'Excel Spreadsheet',
+    '.ppt': 'PowerPoint',
+    '.pptx': 'PowerPoint',
+  };
+
+  if (documentTypes[ext]) {
+    return documentTypes[ext];
   }
 
   // Video types
   if (['.mp4', '.avi', '.mov', '.mkv', '.flv', '.wmv', '.webm'].includes(ext)) {
-    return 'Video';
+    return 'Video File';
   }
 
   // Audio types
   if (['.mp3', '.wav', '.flac', '.aac', '.ogg', '.wma', '.m4a'].includes(ext)) {
-    return 'Audio';
+    return 'Audio File';
   }
 
   // Archive types
-  if (['.zip', '.rar', '.7z', '.tar', '.gz', '.bz2'].includes(ext)) {
-    return 'Archive';
+  const archiveTypes: Record<string, string> = {
+    '.zip': 'ZIP Archive',
+    '.rar': 'RAR Archive',
+    '.7z': '7Z Archive',
+    '.tar': 'TAR Archive',
+    '.gz': 'GZIP Archive',
+    '.bz2': 'BZIP2 Archive',
+  };
+
+  if (archiveTypes[ext]) {
+    return archiveTypes[ext];
   }
 
   return 'File';
@@ -85,17 +129,24 @@ export const getFileIcon = (extension: string): { icon: string; color: string } 
   // Code language specific icons
   const codeIcons: Record<string, { icon: string; color: string }> = {
     '.py': { icon: '🐍', color: 'text-blue-500' },
-    '.js': { icon: '⚙️', color: 'text-yellow-500' },
+    '.js': { icon: '⚡', color: 'text-yellow-500' },
     '.ts': { icon: '📘', color: 'text-blue-600' },
     '.tsx': { icon: '⚛️', color: 'text-cyan-500' },
     '.jsx': { icon: '⚛️', color: 'text-cyan-500' },
-    '.cpp': { icon: '⬜', color: 'text-blue-700' },
-    '.c': { icon: '©️', color: 'text-gray-600' },
+    '.cpp': { icon: '🔷', color: 'text-blue-700' },
+    '.c': { icon: '◾', color: 'text-gray-600' },
     '.java': { icon: '☕', color: 'text-red-500' },
     '.php': { icon: '🐘', color: 'text-indigo-600' },
+    '.rb': { icon: '💎', color: 'text-red-600' },
+    '.go': { icon: '🐹', color: 'text-cyan-600' },
+    '.rs': { icon: '🦀', color: 'text-orange-600' },
     '.html': { icon: '🌐', color: 'text-orange-500' },
     '.css': { icon: '🎨', color: 'text-pink-500' },
-    '.json': { icon: '{}', color: 'text-yellow-600' },
+    '.scss': { icon: '🎨', color: 'text-pink-600' },
+    '.json': { icon: '<>', color: 'text-yellow-600' },
+    '.xml': { icon: '📑', color: 'text-orange-600' },
+    '.yaml': { icon: '⚙️', color: 'text-purple-600' },
+    '.yml': { icon: '⚙️', color: 'text-purple-600' },
   };
 
   if (codeIcons[ext]) {
@@ -116,6 +167,10 @@ export const getFileIcon = (extension: string): { icon: string; color: string } 
     return { icon: '📝', color: 'text-blue-500' };
   }
 
+  if (['.txt', '.md'].includes(ext)) {
+    return { icon: '📄', color: 'text-gray-500' };
+  }
+
   if (['.xls', '.xlsx'].includes(ext)) {
     return { icon: '📊', color: 'text-green-600' };
   }
@@ -126,13 +181,22 @@ export const getFileIcon = (extension: string): { icon: string; color: string } 
   }
 
   // Audio files
-  if (['.mp3', '.wav', '.flac', '.aac'].includes(ext)) {
+  if (['.mp3', '.wav', '.flac', '.aac', '.ogg'].includes(ext)) {
     return { icon: '🎵', color: 'text-pink-500' };
   }
 
   // Archive files
-  if (['.zip', '.rar', '.7z', '.tar', '.gz'].includes(ext)) {
-    return { icon: '📦', color: 'text-orange-600' };
+  const archiveIcons: Record<string, { icon: string; color: string }> = {
+    '.zip': { icon: '🗜️', color: 'text-orange-600' },
+    '.rar': { icon: '📦', color: 'text-orange-600' },
+    '.7z': { icon: '📦', color: 'text-orange-600' },
+    '.tar': { icon: '📦', color: 'text-orange-600' },
+    '.gz': { icon: '🗜️', color: 'text-orange-600' },
+    '.bz2': { icon: '🗜️', color: 'text-orange-600' },
+  };
+
+  if (archiveIcons[ext]) {
+    return archiveIcons[ext];
   }
 
   // Default file icon
