@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, HardDrive, Tag } from 'lucide-react';
+import { X, Calendar, HardDrive, Tag, Highlighter } from 'lucide-react';
 import { FileItem } from '@/types/fileManager';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -16,6 +16,7 @@ interface InfoPanelProps {
 export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPanelProps) => {
   const [notes, setNotes] = useState('');
   const [isDirty, setIsDirty] = useState(false);
+  const [isHighlighted, setIsHighlighted] = useState(false);
 
   useEffect(() => {
     if (file) {
@@ -179,14 +180,31 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2">
-                  📋 Ghi chú
-                </label>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-xs font-semibold text-muted-foreground">
+                    📋 Ghi chú
+                  </label>
+                  <button
+                    onClick={() => setIsHighlighted(!isHighlighted)}
+                    className={`p-1 rounded transition-colors ${
+                      isHighlighted
+                        ? 'bg-yellow-200 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-200'
+                        : 'hover:bg-accent text-muted-foreground'
+                    }`}
+                    title="Nổi bật ghi chú này"
+                  >
+                    <Highlighter className="h-3.5 w-3.5" />
+                  </button>
+                </div>
                 <Textarea
                   value={notes}
                   onChange={handleNotesChange}
                   placeholder="Thêm ghi chú về tệp này..."
-                  className="min-h-24 text-xs resize-none"
+                  className={`min-h-24 text-xs resize-none transition-colors ${
+                    isHighlighted
+                      ? 'bg-yellow-50 dark:bg-yellow-950/30 border-yellow-300 dark:border-yellow-700'
+                      : ''
+                  }`}
                 />
               </div>
             </div>
