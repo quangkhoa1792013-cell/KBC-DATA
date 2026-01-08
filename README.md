@@ -7,23 +7,27 @@
 ## 🎯 Những Tính Năng Đã Hoàn Thành
 
 ✅ **3-Column Layout**
+
 - Sidebar IDE Tree View (20%) - Quản lý cấu trúc thư mục
 - Main Content Area (60%) - Hiển thị file/folder dạng grid
 - Info Panel (20%) - Xem chi tiết file/folder (slide-in từ phải)
 
 ✅ **File Upload & Management**
+
 - Tải file lên bằng nút "Tải lên tệp"
 - **Kéo & Thả file** từ máy tính vào ứng dụng (OS → Web)
 - **Auto-extract**: Tự động bóc tách tên file, đuôi, dung lượng
 - Hiển thị **type file chính xác**: C++, Python, Java, etc.
 
 ✅ **Folder Management**
+
 - Tạo thư mục mới (+ Thư mục mới)
 - Click **1 cái** để mở thư mục
 - IDE-style Tree View với đường kẻ hướng dẫn (guidelines)
 - Hiển thị thống kê thư mục (số file + tổng dung lượng)
 
 ✅ **File Cards & Icons**
+
 - Grid responsive (2-5 cột tùy kích thước màn hình)
 - **Icon ngôn ngữ**: C++ (🔷), Python (🐍), JavaScript (⚡), etc.
 - **Thumbnail ảnh thực** cho file hình ảnh
@@ -31,11 +35,13 @@
 - Hiển thị type file dưới tên
 
 ✅ **Search & Sort**
+
 - Tìm kiếm tệp theo tên (real-time)
 - Sắp xếp theo: Tên, Ngày sửa đổi, Kích thước
 - Sắp xếp tăng/giảm dần
 
 ✅ **File Operations (3-dot Menu)**
+
 - **Xem**: Mở ảnh full-size hoặc xem thông tin
 - **Tải về**: Download file về máy
 - **Đổi tên**: Đổi tên file/folder (dialog modal)
@@ -43,6 +49,7 @@
 - **Xóa**: Xóa file/folder (với confirm)
 
 ✅ **Info Panel (Details)**
+
 - Xem thông tin file: Tên, Type, Kích thước, Ngày sửa đổi
 - Xem preview ảnh (thumbnail)
 - **Ghi chú**: Thêm/sửa ghi chú về file
@@ -50,21 +57,25 @@
 - Thống kê thư mục: Số file, thư mục, tổng dung lượng
 
 ✅ **Tooltips & Hover Effects**
+
 - Hover file có ghi chú → Hiển thị tooltip
 - Nếu quá dài → "... Nhấn Chi tiết để xem hết"
 - Framer Motion hover effects (card scale up)
 
 ✅ **Data Persistence**
+
 - Lưu **toàn bộ dữ liệu** vào **localStorage**
 - Dữ liệu tồn tại giữa các lần tải lại trang
 - Auto-sync khi thêm/sửa/xóa file
 
 ✅ **Dark/Light Mode**
+
 - Hỗ trợ cả chế độ tối & sáng
 - Màu sắc: Slate/Zinc palette
 - Transition mượt mà
 
 ✅ **Internationalization**
+
 - **100% Tiếng Việt**: UI, nút, thông báo, placeholder
 - Tên file, folder, type, menu - toàn tiếng Việt
 
@@ -202,6 +213,7 @@ code/
 ```
 
 ### **Tóm Tắt Cấu Trúc**
+
 - **Tổng số file**: 101+ files
 - **CÓ THỂ SỬA**: 18 files (Components, Hooks, Utils, Types, CSS)
 - **KHÔNG SỬA**: 83+ files (shadcn/ui, config, server, etc.)
@@ -213,6 +225,7 @@ code/
 ### **FileManager Components (Có thể sửa)**
 
 #### `FileManager.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Component chính, quản lý tất cả components con
 - **Tính năng**:
   - Quản lý state (useFileManager hook)
@@ -223,6 +236,7 @@ code/
 - **Comment**: không cần comment vì là main component
 
 #### `Sidebar.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: IDE-style Tree View hiển thị cấu trúc folder
 - **Tính năng**:
   - Folder tree với expand/collapse
@@ -233,6 +247,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `FileGrid.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Hiển thị file/folder dạng grid responsive
 - **Tính năng**:
   - Grid layout (2-5 cột)
@@ -242,6 +257,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `FileCard.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Thẻ file/folder đơn lẻ
 - **Tính năng**:
   - Hiển thị icon/thumbnail
@@ -253,6 +269,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `InfoPanel.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Drawer slide-in từ phải hiển thị chi tiết file
 - **Tính năng**:
   - Preview ảnh
@@ -264,6 +281,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `Breadcrumbs.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Hiển thị đường dẫn hiện tại (Home > Folder1 > Folder2)
 - **Tính năng**:
   - Click segment để navigate
@@ -272,6 +290,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `SearchBar.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Tìm kiếm & sắp xếp file
 - **Tính năng**:
   - Input search real-time
@@ -280,6 +299,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `FileUpload.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Nút tải file lên
 - **Tính năng**:
   - Hidden file input
@@ -288,6 +308,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `RenameDialog.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Dialog modal đổi tên file/folder
 - **Tính năng**:
   - Input field pre-filled
@@ -297,6 +318,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `CreateFolderDialog.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Dialog tạo thư mục mới
 - **Tính năng**:
   - Input folder name
@@ -307,6 +329,7 @@ code/
 ### **Hooks (Có thể sửa)**
 
 #### `useFileManager.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: State management toàn bộ file manager
 - **Logic**:
   - Upload, create, delete, rename, select
@@ -317,6 +340,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA - Main state hook"
 
 #### `useLocalStorage.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Custom hook để đọc/ghi localStorage
 - **Tính năng**:
   - Type-safe storage
@@ -328,6 +352,7 @@ code/
 ### **Utils (Có thể sửa)**
 
 #### `fileUtils.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Utility functions cho file operations
 - **Functions**:
   - `extractFileNameAndExtension()` - Bóc tách tên & đuôi
@@ -341,6 +366,7 @@ code/
 - **Comment**: "// CÓ THỂ SỬA"
 
 #### `imageUtils.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Xử lý ảnh
 - **Functions**:
   - `isImageFile()` - Kiểm tra file ảnh
@@ -352,6 +378,7 @@ code/
 ### **Types (Có thể sửa)**
 
 #### `fileManager.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: TypeScript interface definitions
 - **Interfaces**:
   - `FileItem` - Structure của mỗi file/folder
@@ -363,11 +390,13 @@ code/
 ### **CSS & Config (Có thể sửa)**
 
 #### `global.css` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Tailwind CSS theme & global styles
 - **Có thể sửa**: Yes - Colors, theme, fonts
-- **Comment**: "/* CÓ THỂ SỬA */"
+- **Comment**: "/_ CÓ THỂ SỬA _/"
 
 #### `tailwind.config.ts` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Tailwind configuration
 - **Có thể sửa**: Yes - Extend theme, add custom classes
 - **Comment**: "// CÓ THỤ SỬA"
@@ -375,6 +404,7 @@ code/
 ### **Pages (Có thể sửa)**
 
 #### `Index.tsx` - **CÓ THỂ SỬA**
+
 - **Mục đích**: Homepage - Render FileManager
 - **Có thể sửa**: Yes - Layout, add more UI
 - **Comment**: "// CÓ THỂ SỬA"
@@ -384,6 +414,7 @@ code/
 ## 🚫 Chi Tiết File - KHÔNG SỬA
 
 ### **shadcn/ui Components** (`components/ui/`)
+
 ```
 button.tsx
 dialog.tsx
@@ -395,17 +426,21 @@ toast.tsx
 sonner.tsx
 ... (tất cả UI components)
 ```
+
 ⚠️ **KHÔNG SỬA** - Đây là thư viện shadcn/ui, không nên thay đổi
 
 ### **Server Files** (`server/`)
+
 ```
 index.ts
 node-build.mjs
 routes/
 ```
+
 ⚠️ **KHÔNG SỬA** - Express server backend
 
 ### **Core Config Files**
+
 ```
 tsconfig.json        - TypeScript config
 vite.config.ts       - Vite build config
@@ -414,13 +449,16 @@ package.json         - Dependencies
 pnpm-lock.yaml       - Lock file
 postcss.config.js    - PostCSS config
 ```
+
 ⚠️ **KHÔNG SỬA** - Build configuration
 
 ### **Router & Shared**
+
 ```
 App.tsx              - React Router setup
 shared/api.ts        - Shared types
 ```
+
 ⚠️ **KHÔNG SỬA** - Core infrastructure
 
 ---
@@ -428,6 +466,7 @@ shared/api.ts        - Shared types
 ## 🎯 Hướng Dẫn Chỉnh Sửa
 
 ### ✅ Những thứ **CÓ THỂ SỬA**
+
 - Thêm icon mới cho file type
 - Thay đổi màu sắc, styling
 - Thêm tính năng mới (column, filter, etc.)
@@ -436,6 +475,7 @@ shared/api.ts        - Shared types
 - Thay đổi tooltip, message tiếng Việt
 
 ### ❌ **KHÔNG NÊN SỬA**
+
 - `components/ui/` - dùng shadcn components đã có
 - Server files - chỉ dùng frontend
 - Build config - vite, typescript
@@ -466,16 +506,19 @@ shared/api.ts        - Shared types
 ## 🚀 Cách Chạy & Deploy
 
 ### **Development**
+
 ```bash
 pnpm dev
 ```
 
 ### **Build**
+
 ```bash
 pnpm build
 ```
 
 ### **Start Production**
+
 ```bash
 pnpm start
 ```
@@ -484,22 +527,23 @@ pnpm start
 
 ## 📋 Cheat Sheet - File Nào Để Sửa Gì
 
-| Yêu cầu | File |
-|--------|------|
-| Thêm icon ngôn ngữ mới | `fileUtils.ts` |
-| Thay đổi màu sidebar | `global.css`, `Sidebar.tsx` |
-| Sửa logic upload | `useFileManager.ts`, `FileManager.tsx` |
-| Thêm tooltip mới | `FileCard.tsx` |
-| Đổi text tiếng Việt | Tất cả FileManager components |
-| Thay sort logic | `useFileManager.ts`, `SearchBar.tsx` |
-| Thêm info panel field | `InfoPanel.tsx`, `fileManager.ts` type |
-| Thay grid columns | `FileGrid.tsx` |
+| Yêu cầu                | File                                   |
+| ---------------------- | -------------------------------------- |
+| Thêm icon ngôn ngữ mới | `fileUtils.ts`                         |
+| Thay đổi màu sidebar   | `global.css`, `Sidebar.tsx`            |
+| Sửa logic upload       | `useFileManager.ts`, `FileManager.tsx` |
+| Thêm tooltip mới       | `FileCard.tsx`                         |
+| Đổi text tiếng Việt    | Tất cả FileManager components          |
+| Thay sort logic        | `useFileManager.ts`, `SearchBar.tsx`   |
+| Thêm info panel field  | `InfoPanel.tsx`, `fileManager.ts` type |
+| Thay grid columns      | `FileGrid.tsx`                         |
 
 ---
 
 ## ✨ Tổng Kết
 
 **File Manager Pro** là một ứng dụng web quản lý file hoàn chỉnh với:
+
 - ✅ 18 files components & hooks được tạo
 - ✅ 100% tiếng Việt
 - ✅ localStorage persistence
@@ -513,5 +557,5 @@ pnpm start
 
 ---
 
-*Last Updated: 2024*
-*Made with ❤️ for Vietnamese users*
+_Last Updated: 2024_
+_Made with ❤️ for Vietnamese users_

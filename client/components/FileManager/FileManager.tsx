@@ -3,8 +3,8 @@
  * Quản lý tất cả sub-components: Sidebar, FileGrid, InfoPanel, Dialogs
  * Handle upload, delete, rename, drag-drop logic
  */
-import { useState, useCallback } from 'react';
-import { useFileManager } from '@/hooks/useFileManager';
+import { useState, useCallback } from "react";
+import { useFileManager } from "@/hooks/useFileManager";
 import {
   Sidebar,
   FileGrid,
@@ -13,8 +13,8 @@ import {
   SearchBar,
   RenameDialog,
   CreateFolderDialog,
-} from './index';
-import { toast } from 'sonner';
+} from "./index";
+import { toast } from "sonner";
 
 export const FileManager = () => {
   const fileManager = useFileManager();
@@ -36,10 +36,10 @@ export const FileManager = () => {
       if (result.success) {
         toast.success(result.message);
       } else {
-        toast.error(result.error || 'Lỗi tải lên');
+        toast.error(result.error || "Lỗi tải lên");
       }
     },
-    [fileManager]
+    [fileManager],
   );
 
   /**
@@ -51,17 +51,17 @@ export const FileManager = () => {
       if (!file) return;
 
       switch (action) {
-        case 'view':
-          if (file.type === 'file' && file.thumbnailUrl) {
-            window.open(file.contentBase64 || file.thumbnailUrl, '_blank');
+        case "view":
+          if (file.type === "file" && file.thumbnailUrl) {
+            window.open(file.contentBase64 || file.thumbnailUrl, "_blank");
           } else {
             fileManager.selectFile(fileId);
           }
           break;
 
-        case 'download':
-          if (file.type === 'file' && file.contentBase64) {
-            const link = document.createElement('a');
+        case "download":
+          if (file.type === "file" && file.contentBase64) {
+            const link = document.createElement("a");
             link.href = file.contentBase64;
             link.download = file.name + file.extension;
             document.body.appendChild(link);
@@ -71,13 +71,13 @@ export const FileManager = () => {
           }
           break;
 
-        case 'rename':
+        case "rename":
           setRenameTargetId(fileId);
           setShowRenameDialog(true);
           break;
 
-        case 'delete':
-          if (confirm('Bạn chắc chắn muốn xóa?')) {
+        case "delete":
+          if (confirm("Bạn chắc chắn muốn xóa?")) {
             const result = fileManager.deleteItem(fileId);
             if (result.success) {
               toast.success(result.message);
@@ -91,12 +91,12 @@ export const FileManager = () => {
           }
           break;
 
-        case 'details':
+        case "details":
           fileManager.selectFile(fileId);
           break;
       }
     },
-    [fileManager]
+    [fileManager],
   );
 
   /**
@@ -115,7 +115,7 @@ export const FileManager = () => {
         setRenameTargetId(null);
       }
     },
-    [fileManager, renameTargetId]
+    [fileManager, renameTargetId],
   );
 
   /**
@@ -131,7 +131,7 @@ export const FileManager = () => {
       }
       setShowCreateFolderDialog(false);
     },
-    [fileManager]
+    [fileManager],
   );
 
   const renameTarget = renameTargetId
@@ -140,10 +140,10 @@ export const FileManager = () => {
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     // Only accept drops from OS (files), not from within web
-    if (e.dataTransfer.types.includes('Files')) {
+    if (e.dataTransfer.types.includes("Files")) {
       e.preventDefault();
       e.stopPropagation();
-      e.dataTransfer.dropEffect = 'copy';
+      e.dataTransfer.dropEffect = "copy";
     }
   };
 
@@ -160,7 +160,7 @@ export const FileManager = () => {
         }
       }
     },
-    [handleUploadFile]
+    [handleUploadFile],
   );
 
   return (
@@ -184,7 +184,10 @@ export const FileManager = () => {
       {/* Main Content - 60% */}
       <div className="flex-1 flex flex-col">
         {/* Breadcrumbs */}
-        <Breadcrumbs items={breadcrumbs} onNavigate={fileManager.navigateToFolder} />
+        <Breadcrumbs
+          items={breadcrumbs}
+          onNavigate={fileManager.navigateToFolder}
+        />
 
         {/* Search & Sort */}
         <SearchBar

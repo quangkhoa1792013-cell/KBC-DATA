@@ -3,29 +3,36 @@
  * Logic cho tất cả file operations: upload, delete, rename, search, sort
  * Tự do sửa: state management, logic, algorithm
  */
-import { useState, useCallback, useEffect } from 'react';
-import { FileItem, FileManagerState, BreadcrumbItem } from '@/types/fileManager';
-import { useLocalStorage } from './useLocalStorage';
+import { useState, useCallback, useEffect } from "react";
+import {
+  FileItem,
+  FileManagerState,
+  BreadcrumbItem,
+} from "@/types/fileManager";
+import { useLocalStorage } from "./useLocalStorage";
 import {
   extractFileNameAndExtension,
   formatFileSize,
   generateId,
-} from '@/utils/fileUtils';
-import { createImagePreview } from '@/utils/imageUtils';
+} from "@/utils/fileUtils";
+import { createImagePreview } from "@/utils/imageUtils";
 
-const STORAGE_KEY = 'fileManager_data';
+const STORAGE_KEY = "fileManager_data";
 
 const initialState: FileManagerState = {
   files: [],
   currentFolderId: null,
   selectedFileId: null,
-  searchQuery: '',
-  sortBy: 'name',
-  sortOrder: 'asc',
+  searchQuery: "",
+  sortBy: "name",
+  sortOrder: "asc",
 };
 
 export const useFileManager = () => {
-  const [state, setState] = useLocalStorage<FileManagerState>(STORAGE_KEY, initialState);
+  const [state, setState] = useLocalStorage<FileManagerState>(
+    STORAGE_KEY,
+    initialState,
+  );
 
   // Initialize with sample folder if empty
   useEffect(() => {
@@ -33,14 +40,14 @@ export const useFileManager = () => {
       const sampleFolder: FileItem = {
         id: generateId(),
         parentId: null,
-        name: 'Dự án mẫu',
-        type: 'folder',
-        extension: '',
+        name: "Dự án mẫu",
+        type: "folder",
+        extension: "",
         size: 0,
-        mimeType: '',
+        mimeType: "",
         createdAt: Date.now(),
         modifiedAt: Date.now(),
-        notes: '',
+        notes: "",
       };
       setState({ ...state, files: [sampleFolder] });
     }
@@ -56,7 +63,7 @@ export const useFileManager = () => {
     // Apply search filter
     if (state.searchQuery) {
       files = files.filter((f) =>
-        f.name.toLowerCase().includes(state.searchQuery.toLowerCase())
+        f.name.toLowerCase().includes(state.searchQuery.toLowerCase()),
       );
     }
 
@@ -64,17 +71,17 @@ export const useFileManager = () => {
     const sorted = [...files].sort((a, b) => {
       let comparison = 0;
       switch (state.sortBy) {
-        case 'name':
+        case "name":
           comparison = a.name.localeCompare(b.name);
           break;
-        case 'date':
+        case "date":
           comparison = a.modifiedAt - b.modifiedAt;
           break;
-        case 'size':
+        case "size":
           comparison = a.size - b.size;
           break;
       }
-      return state.sortOrder === 'asc' ? comparison : -comparison;
+      return state.sortOrder === "asc" ? comparison : -comparison;
     });
 
     return sorted;
@@ -84,7 +91,7 @@ export const useFileManager = () => {
    * Get breadcrumb path for current location
    */
   const getBreadcrumbs = useCallback((): BreadcrumbItem[] => {
-    const crumbs: BreadcrumbItem[] = [{ id: null, name: 'Trang chủ' }];
+    const crumbs: BreadcrumbItem[] = [{ id: null, name: "Trang chủ" }];
 
     if (state.currentFolderId === null) {
       return crumbs;
@@ -108,15 +115,22 @@ export const useFileManager = () => {
    * Get folder tree for sidebar
    */
   const getFolderTree = useCallback((): FileItem[] => {
-    return state.files.filter((f) => f.type === 'folder' && f.parentId === null);
+    return state.files.filter(
+      (f) => f.type === "folder" && f.parentId === null,
+    );
   }, [state.files]);
 
   /**
    * Get children folders for a given parent
    */
-  const getChildFolders = useCallback((parentId: string | null): FileItem[] => {
-    return state.files.filter((f) => f.type === 'folder' && f.parentId === parentId);
-  }, [state.files]);
+  const getChildFolders = useCallback(
+    (parentId: string | null): FileItem[] => {
+      return state.files.filter(
+        (f) => f.type === "folder" && f.parentId === parentId,
+      );
+    },
+    [state.files],
+  );
 
   /**
    * Upload file(s) with auto-extraction
@@ -131,24 +145,24 @@ export const useFileManager = () => {
         const size = file.size;
 
         // Auto-detect: MIME type
-        const mimeType = file.type || 'application/octet-stream';
+        const mimeType = file.type || "application/octet-stream";
 
         // Create file item
         const newFile: FileItem = {
           id: generateId(),
           parentId: state.currentFolderId,
-          name: name || 'Unnamed',
-          type: 'file',
+          name: name || "Unnamed",
+          type: "file",
           extension,
           size,
           mimeType,
           createdAt: Date.now(),
           modifiedAt: Date.now(),
-          notes: '',
+          notes: "",
         };
 
         // Handle image files: create thumbnail
-        if (file.type.startsWith('image/')) {
+        if (file.type.startsWith("image/")) {
           const thumbnailUrl = await createImagePreview(file, 140, 140);
           newFile.thumbnailUrl = thumbnailUrl;
 
@@ -168,14 +182,14 @@ export const useFileManager = () => {
           message: `Tệp "${name}${extension}" (${formatFileSize(size)}) đã được tải lên thành công`,
         };
       } catch (error) {
-        console.error('Upload error:', error);
+        console.error("Upload error:", error);
         return {
           success: false,
-          error: 'Lỗi khi tải tệp lên',
+          error: "Lỗi khi tải tệp lên",
         };
       }
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -183,35 +197,43 @@ export const useFileManager = () => {
    */
   const createFolder = useCallback(
     (name: string) => {
-      if (!name.trim()) return { success: false, error: 'Tên thư mục không được để trống' };
+      if (!name.trim())
+        return { success: false, error: "Tên thư mục không được để trống" };
 
       // Check for duplicates
       const exists = state.files.some(
-        (f) => f.type === 'folder' && f.parentId === state.currentFolderId && f.name === name
+        (f) =>
+          f.type === "folder" &&
+          f.parentId === state.currentFolderId &&
+          f.name === name,
       );
       if (exists) {
-        return { success: false, error: 'Thư mục này đã tồn tại' };
+        return { success: false, error: "Thư mục này đã tồn tại" };
       }
 
       const newFolder: FileItem = {
         id: generateId(),
         parentId: state.currentFolderId,
         name,
-        type: 'folder',
-        extension: '',
+        type: "folder",
+        extension: "",
         size: 0,
-        mimeType: '',
+        mimeType: "",
         createdAt: Date.now(),
         modifiedAt: Date.now(),
-        notes: '',
+        notes: "",
       };
 
       const newFiles = [...state.files, newFolder];
       setState({ ...state, files: newFiles });
 
-      return { success: true, folder: newFolder, message: `Thư mục "${name}" đã được tạo` };
+      return {
+        success: true,
+        folder: newFolder,
+        message: `Thư mục "${name}" đã được tạo`,
+      };
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -219,9 +241,14 @@ export const useFileManager = () => {
    */
   const navigateToFolder = useCallback(
     (folderId: string | null) => {
-      setState({ ...state, currentFolderId: folderId, selectedFileId: null, searchQuery: '' });
+      setState({
+        ...state,
+        currentFolderId: folderId,
+        selectedFileId: null,
+        searchQuery: "",
+      });
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -230,7 +257,9 @@ export const useFileManager = () => {
   const goBack = useCallback(() => {
     if (state.currentFolderId === null) return;
 
-    const currentFolder = state.files.find((f) => f.id === state.currentFolderId);
+    const currentFolder = state.files.find(
+      (f) => f.id === state.currentFolderId,
+    );
     if (currentFolder) {
       navigateToFolder(currentFolder.parentId);
     }
@@ -243,7 +272,7 @@ export const useFileManager = () => {
     (fileId: string | null) => {
       setState({ ...state, selectedFileId: fileId });
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -252,12 +281,12 @@ export const useFileManager = () => {
   const renameItem = useCallback(
     (itemId: string, newName: string) => {
       if (!newName.trim()) {
-        return { success: false, error: 'Tên không được để trống' };
+        return { success: false, error: "Tên không được để trống" };
       }
 
       const item = state.files.find((f) => f.id === itemId);
       if (!item) {
-        return { success: false, error: 'Không tìm thấy tệp/thư mục' };
+        return { success: false, error: "Không tìm thấy tệp/thư mục" };
       }
 
       // Check for duplicate names
@@ -266,21 +295,24 @@ export const useFileManager = () => {
           f.id !== itemId &&
           f.parentId === item.parentId &&
           f.name === newName &&
-          f.type === item.type
+          f.type === item.type,
       );
       if (isDuplicate) {
-        return { success: false, error: 'Tên này đã tồn tại' };
+        return { success: false, error: "Tên này đã tồn tại" };
       }
 
       const oldName = item.name;
       const updatedFiles = state.files.map((f) =>
-        f.id === itemId ? { ...f, name: newName, modifiedAt: Date.now() } : f
+        f.id === itemId ? { ...f, name: newName, modifiedAt: Date.now() } : f,
       );
 
       setState({ ...state, files: updatedFiles });
-      return { success: true, message: `"${oldName}" đã được đổi tên thành "${newName}"` };
+      return {
+        success: true,
+        message: `"${oldName}" đã được đổi tên thành "${newName}"`,
+      };
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -290,7 +322,7 @@ export const useFileManager = () => {
     (itemId: string) => {
       const item = state.files.find((f) => f.id === itemId);
       if (!item) {
-        return { success: false, error: 'Không tìm thấy tệp/thư mục' };
+        return { success: false, error: "Không tìm thấy tệp/thư mục" };
       }
 
       // Recursive delete for folders
@@ -298,7 +330,7 @@ export const useFileManager = () => {
         const children = state.files.filter((f) => f.parentId === parentId);
         let descendants = children.map((c) => c.id);
         children.forEach((child) => {
-          if (child.type === 'folder') {
+          if (child.type === "folder") {
             descendants = [...descendants, ...getDescendantIds(child.id)];
           }
         });
@@ -306,20 +338,26 @@ export const useFileManager = () => {
       };
 
       const idsToDelete = [itemId];
-      if (item.type === 'folder') {
+      if (item.type === "folder") {
         idsToDelete.push(...getDescendantIds(itemId));
       }
 
-      const updatedFiles = state.files.filter((f) => !idsToDelete.includes(f.id));
+      const updatedFiles = state.files.filter(
+        (f) => !idsToDelete.includes(f.id),
+      );
       let newSelectedFileId = state.selectedFileId;
-      if (idsToDelete.includes(state.selectedFileId || '')) {
+      if (idsToDelete.includes(state.selectedFileId || "")) {
         newSelectedFileId = null;
       }
 
-      setState({ ...state, files: updatedFiles, selectedFileId: newSelectedFileId });
+      setState({
+        ...state,
+        files: updatedFiles,
+        selectedFileId: newSelectedFileId,
+      });
       return { success: true, message: `"${item.name}" đã bị xóa` };
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -328,12 +366,12 @@ export const useFileManager = () => {
   const updateNotes = useCallback(
     (fileId: string, notes: string) => {
       const updatedFiles = state.files.map((f) =>
-        f.id === fileId ? { ...f, notes, modifiedAt: Date.now() } : f
+        f.id === fileId ? { ...f, notes, modifiedAt: Date.now() } : f,
       );
       setState({ ...state, files: updatedFiles });
-      return { success: true, message: 'Ghi chú đã được lưu' };
+      return { success: true, message: "Ghi chú đã được lưu" };
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
@@ -343,21 +381,22 @@ export const useFileManager = () => {
     (query: string) => {
       setState({ ...state, searchQuery: query });
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**
    * Update sort settings
    */
   const setSortBy = useCallback(
-    (sortBy: 'name' | 'date' | 'size') => {
+    (sortBy: "name" | "date" | "size") => {
       setState({
         ...state,
         sortBy,
-        sortOrder: state.sortBy === sortBy && state.sortOrder === 'asc' ? 'desc' : 'asc',
+        sortOrder:
+          state.sortBy === sortBy && state.sortOrder === "asc" ? "desc" : "asc",
       });
     },
-    [state, setState]
+    [state, setState],
   );
 
   /**

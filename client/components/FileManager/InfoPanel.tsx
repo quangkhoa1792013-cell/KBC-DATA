@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, HardDrive, Tag, Highlighter } from 'lucide-react';
-import { FileItem } from '@/types/fileManager';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { formatFileSize } from '@/utils/fileUtils';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Calendar, HardDrive, Tag, Highlighter } from "lucide-react";
+import { FileItem } from "@/types/fileManager";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { formatFileSize } from "@/utils/fileUtils";
 
 interface InfoPanelProps {
   file: FileItem | null;
@@ -13,14 +13,19 @@ interface InfoPanelProps {
   allFiles?: FileItem[];
 }
 
-export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPanelProps) => {
-  const [notes, setNotes] = useState('');
+export const InfoPanel = ({
+  file,
+  onClose,
+  onSaveNotes,
+  allFiles = [],
+}: InfoPanelProps) => {
+  const [notes, setNotes] = useState("");
   const [isDirty, setIsDirty] = useState(false);
   const [isHighlighted, setIsHighlighted] = useState(false);
 
   useEffect(() => {
     if (file) {
-      setNotes(file.notes || '');
+      setNotes(file.notes || "");
       setIsDirty(false);
     }
   }, [file]);
@@ -38,18 +43,18 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
   };
 
   const formatDate = (timestamp: number) => {
-    return new Date(timestamp).toLocaleString('vi-VN');
+    return new Date(timestamp).toLocaleString("vi-VN");
   };
 
   /**
    * Get folder statistics
    */
   const getFolderStats = () => {
-    if (!file || file.type !== 'folder') return null;
+    if (!file || file.type !== "folder") return null;
 
     const children = allFiles.filter((f) => f.parentId === file.id);
-    const files = children.filter((f) => f.type === 'file');
-    const folders = children.filter((f) => f.type === 'folder');
+    const files = children.filter((f) => f.type === "file");
+    const folders = children.filter((f) => f.type === "folder");
     const totalSize = files.reduce((sum, f) => sum + f.size, 0);
 
     return { files: files.length, folders: folders.length, totalSize };
@@ -75,7 +80,7 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
             initial={{ x: 400, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 400, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="fixed right-0 top-0 bottom-0 w-80 bg-card border-l border-border shadow-lg z-50 flex flex-col"
           >
             {/* Header */}
@@ -92,7 +97,7 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
             {/* Content */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {/* File Preview */}
-              {file.type === 'file' && file.thumbnailUrl && (
+              {file.type === "file" && file.thumbnailUrl && (
                 <div className="w-full h-32 rounded border border-border overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                   <img
                     src={file.thumbnailUrl}
@@ -120,22 +125,24 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
                   Loại tệp
                 </label>
                 <p className="text-sm text-foreground">
-                  {file.type === 'folder'
-                    ? 'Thư mục'
+                  {file.type === "folder"
+                    ? "Thư mục"
                     : file.extension
                       ? file.extension.slice(1).toUpperCase()
-                      : 'Không xác định'}
+                      : "Không xác định"}
                 </p>
               </div>
 
               {/* File Size or Folder Stats */}
-              {file.type === 'file' ? (
+              {file.type === "file" ? (
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-1">
                     <HardDrive className="h-3 w-3" />
                     Kích thước
                   </label>
-                  <p className="text-sm text-foreground">{formatFileSize(file.size)}</p>
+                  <p className="text-sm text-foreground">
+                    {formatFileSize(file.size)}
+                  </p>
                 </div>
               ) : folderStats ? (
                 <>
@@ -152,7 +159,9 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
                       <HardDrive className="h-3 w-3" />
                       Tổng dung lượng
                     </label>
-                    <p className="text-sm text-foreground font-semibold">{formatFileSize(folderStats.totalSize)}</p>
+                    <p className="text-sm text-foreground font-semibold">
+                      {formatFileSize(folderStats.totalSize)}
+                    </p>
                   </div>
                 </>
               ) : null}
@@ -163,11 +172,13 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
                   <Calendar className="h-3 w-3" />
                   Ngày sửa đổi
                 </label>
-                <p className="text-sm text-foreground">{formatDate(file.modifiedAt)}</p>
+                <p className="text-sm text-foreground">
+                  {formatDate(file.modifiedAt)}
+                </p>
               </div>
 
               {/* MIME Type */}
-              {file.type === 'file' && file.mimeType && (
+              {file.type === "file" && file.mimeType && (
                 <div>
                   <label className="block text-xs font-semibold text-muted-foreground mb-1">
                     MIME Type
@@ -188,8 +199,8 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
                     onClick={() => setIsHighlighted(!isHighlighted)}
                     className={`p-1 rounded transition-colors ${
                       isHighlighted
-                        ? 'bg-yellow-200 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-200'
-                        : 'hover:bg-accent text-muted-foreground'
+                        ? "bg-yellow-200 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-200"
+                        : "hover:bg-accent text-muted-foreground"
                     }`}
                     title="Nổi bật ghi chú này"
                   >
@@ -202,8 +213,8 @@ export const InfoPanel = ({ file, onClose, onSaveNotes, allFiles = [] }: InfoPan
                   placeholder="Thêm ghi chú về tệp này..."
                   className={`min-h-24 text-xs resize-none transition-colors ${
                     isHighlighted
-                      ? 'bg-yellow-50 dark:bg-yellow-950/30 border-yellow-300 dark:border-yellow-700'
-                      : ''
+                      ? "bg-yellow-50 dark:bg-yellow-950/30 border-yellow-300 dark:border-yellow-700"
+                      : ""
                   }`}
                 />
               </div>
