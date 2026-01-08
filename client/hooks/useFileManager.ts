@@ -1,3 +1,8 @@
+/**
+ * CÓ THỂ SỬA - Main file manager hook with state management
+ * Logic cho tất cả file operations: upload, delete, rename, search, sort
+ * Tự do sửa: state management, logic, algorithm
+ */
 import { useState, useCallback, useEffect } from 'react';
 import { FileItem, FileManagerState, BreadcrumbItem } from '@/types/fileManager';
 import { useLocalStorage } from './useLocalStorage';

@@ -1,3 +1,8 @@
+/**
+ * CÓ THỂ SỬA - Main FileManager orchestrator component
+ * Quản lý tất cả sub-components: Sidebar, FileGrid, InfoPanel, Dialogs
+ * Handle upload, delete, rename, drag-drop logic
+ */
 import { useState, useCallback } from 'react';
 import { useFileManager } from '@/hooks/useFileManager';
 import {

@@ -1,4 +1,9 @@
 /**
+ * CÓ THỂ SỬA - File utilities for extraction, formatting, icon mapping
+ * Có thể thêm icon/type mới cho ngôn ngữ lập trình
+ */
+
+/**
  * Auto-extract file name and extension from filename
  * @param filename - Full filename (e.g., "project_final.cpp")
  * @returns { name: "project_final", extension: ".cpp" }
