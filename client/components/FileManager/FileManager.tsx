@@ -80,9 +80,9 @@ export const FileManager = () => {
           if (confirm("Bạn chắc chắn muốn xóa?")) {
             const result = fileManager.deleteItem(fileId);
             if (result.success) {
-              toast.success(result.message);
+              showSuccessToast(result.message);
             } else {
-              toast.error(result.error);
+              showErrorToast(result.error);
             }
           }
           break;
