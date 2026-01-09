@@ -14,7 +14,7 @@ import {
   RenameDialog,
   CreateFolderDialog,
 } from "./index";
-import { toast } from "sonner";
+import { showSuccessToast, showErrorToast } from "@/utils/toastUtils";
 
 export const FileManager = () => {
   const fileManager = useFileManager();
