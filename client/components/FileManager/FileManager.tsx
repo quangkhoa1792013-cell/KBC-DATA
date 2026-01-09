@@ -121,9 +121,9 @@ export const FileManager = () => {
     (folderName: string) => {
       const result = fileManager.createFolder(folderName);
       if (result.success) {
-        toast.success(result.message);
+        showSuccessToast(result.message);
       } else {
-        toast.error(result.error);
+        showErrorToast(result.error);
       }
       setShowCreateFolderDialog(false);
     },
