@@ -325,6 +325,8 @@ export const useFileManager = () => {
         return { success: false, error: "Không tìm thấy tệp/thư mục" };
       }
 
+      const itemName = item.name;
+
       // Recursive delete for folders
       const getDescendantIds = (parentId: string): string[] => {
         const children = state.files.filter((f) => f.parentId === parentId);
@@ -342,20 +344,25 @@ export const useFileManager = () => {
         idsToDelete.push(...getDescendantIds(itemId));
       }
 
+      // Create new state object
       const updatedFiles = state.files.filter(
         (f) => !idsToDelete.includes(f.id),
       );
-      let newSelectedFileId = state.selectedFileId;
-      if (idsToDelete.includes(state.selectedFileId || "")) {
-        newSelectedFileId = null;
-      }
 
-      setState({
+      const newSelectedFileId = idsToDelete.includes(state.selectedFileId || "")
+        ? null
+        : state.selectedFileId;
+
+      const newState = {
         ...state,
         files: updatedFiles,
         selectedFileId: newSelectedFileId,
-      });
-      return { success: true, message: `"${item.name}" đã bị xóa` };
+      };
+
+      // Update state
+      setState(newState);
+
+      return { success: true, message: `"${itemName}" đã bị xóa` };
     },
     [state, setState],
   );
