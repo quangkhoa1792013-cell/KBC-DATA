@@ -81,10 +81,6 @@ export const FileManager = () => {
             const result = fileManager.deleteItem(fileId);
             if (result.success) {
               toast.success(result.message);
-              // Clear selection if deleted file was selected
-              if (fileManager.selectedFileId === fileId) {
-                fileManager.selectFile(null);
-              }
             } else {
               toast.error(result.error);
             }
