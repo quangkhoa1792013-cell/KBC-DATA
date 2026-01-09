@@ -103,9 +103,9 @@ export const FileManager = () => {
       if (renameTargetId) {
         const result = fileManager.renameItem(renameTargetId, newName);
         if (result.success) {
-          toast.success(result.message);
+          showSuccessToast(result.message);
         } else {
-          toast.error(result.error);
+          showErrorToast(result.error);
         }
         setShowRenameDialog(false);
         setRenameTargetId(null);
