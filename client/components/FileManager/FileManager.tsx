@@ -34,9 +34,9 @@ export const FileManager = () => {
     async (file: File) => {
       const result = await fileManager.uploadFile(file);
       if (result.success) {
-        toast.success(result.message);
+        showSuccessToast(result.message);
       } else {
-        toast.error(result.error || "Lỗi tải lên");
+        showErrorToast(result.error || "Lỗi tải lên");
       }
     },
     [fileManager],
