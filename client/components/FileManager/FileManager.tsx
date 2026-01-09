@@ -67,7 +67,7 @@ export const FileManager = () => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            toast.success(`Đã tải "${file.name}${file.extension}"`);
+            showSuccessToast(`Đã tải "${file.name}${file.extension}"`);
           }
           break;
 
