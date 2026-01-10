@@ -31,7 +31,7 @@ export const FileCard = ({
   onContextMenu,
 }: FileCardProps) => {
   const displayName = truncateFileName(file.name + file.extension, 20);
-  const { icon, color } = getFileIcon(file.extension);
+  const iconPath = getIconPath(file.extension, file.type);
   const fileType =
     file.type === "folder" ? "Thư mục" : getFileType(file.extension);
   const isFolder = file.type === "folder";
