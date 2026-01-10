@@ -153,16 +153,9 @@ export const getIconPath = (
     } else if (extensionToIconMap[lowerExt]) {
       iconName = extensionToIconMap[lowerExt];
     } else if (
-      [
-        "jpg",
-        "jpeg",
-        "png",
-        "gif",
-        "tiff",
-        "bmp",
-        "heic",
-        "webp",
-      ].includes(lowerExt)
+      ["jpg", "jpeg", "png", "gif", "tiff", "bmp", "heic", "webp"].includes(
+        lowerExt,
+      )
     ) {
       iconName = imageIcon;
     } else {

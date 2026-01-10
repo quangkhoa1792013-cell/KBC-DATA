@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { ChevronRight, Folder, FolderOpen } from 'lucide-react';
-import { FileItem } from '@/types/fileManager';
-import { Button } from '@/components/ui/button';
-import { FileUpload } from './FileUpload';
+import { useState } from "react";
+import { ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { FileItem } from "@/types/fileManager";
+import { Button } from "@/components/ui/button";
+import { FileUpload } from "./FileUpload";
 
 interface SidebarProps {
   folders: FileItem[];
@@ -59,7 +59,7 @@ const FolderNode = ({
             className="absolute top-5 border-t border-border/50"
             style={{
               left: `${guidelineLeft}px`,
-              width: '8px',
+              width: "8px",
             }}
           />
         )}
@@ -75,7 +75,7 @@ const FolderNode = ({
           >
             <ChevronRight
               className={`h-4 w-4 transition-transform duration-200 ${
-                isExpanded ? 'rotate-90' : ''
+                isExpanded ? "rotate-90" : ""
               }`}
             />
           </button>
@@ -95,8 +95,8 @@ const FolderNode = ({
           onClick={() => onFolderClick(folder.id)}
           className={`flex-1 text-sm truncate text-left transition-colors ${
             isActive
-              ? 'font-semibold text-blue-600 dark:text-blue-400'
-              : 'text-foreground hover:text-foreground'
+              ? "font-semibold text-blue-600 dark:text-blue-400"
+              : "text-foreground hover:text-foreground"
           }`}
         >
           {folder.name}
@@ -138,7 +138,9 @@ export const Sidebar = ({
   currentFolderId,
   getChildFolders,
 }: SidebarProps) => {
-  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
+  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
+    new Set(),
+  );
 
   const toggleFolderExpand = (folderId: string) => {
     const newExpanded = new Set(expandedFolders);
@@ -154,7 +156,9 @@ export const Sidebar = ({
     <div className="flex flex-col h-full bg-sidebar border-r border-sidebar-border">
       {/* Header */}
       <div className="p-3 border-b border-sidebar-border">
-        <h2 className="text-sm font-bold text-sidebar-foreground mb-3">📂 Kinh Bắc Data</h2>
+        <h2 className="text-sm font-bold text-sidebar-foreground mb-3">
+          📂 Kinh Bắc Data
+        </h2>
         <FileUpload onFileSelect={onUploadFile} />
         <Button
           onClick={onCreateFolder}
@@ -173,8 +177,8 @@ export const Sidebar = ({
           onClick={() => onFolderClick(null)}
           className={`w-full px-3 py-2 text-left text-sm font-medium transition-colors ${
             currentFolderId === null
-              ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-              : 'text-sidebar-foreground hover:bg-sidebar-accent'
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground hover:bg-sidebar-accent"
           }`}
         >
           🏠 Trang chủ

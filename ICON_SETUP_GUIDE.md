@@ -1,11 +1,13 @@
 # 🎨 Icon Setup Guide
 
 ## Overview
+
 The File Manager Pro now uses PNG icons for different file types instead of emojis. Icons are mapped in `client/utils/iconUtils.ts`.
 
 ## Installation Steps
 
 ### 1. Extract Icon Files
+
 - Download the `icon.zip` file you provided
 - Extract the contents to: `code/public/icons/`
 - The folder structure should look like:
@@ -25,7 +27,9 @@ The File Manager Pro now uses PNG icons for different file types instead of emoj
   ```
 
 ### 2. Available Icon Files
+
 The `iconUtils.ts` expects PNG files for all the following file types:
+
 - **Code Files**: js, ts, tsx, py, java, cpp, c, php, rb, go, rs, html, css, scss, json, yaml, yml, etc.
 - **Document Files**: pdf, doc, txt, md, xls, ppt, etc.
 - **Media Files**: mp3, mp4, mov, avi, mkv, gif, etc.
@@ -34,13 +38,17 @@ The `iconUtils.ts` expects PNG files for all the following file types:
 - **Folder**: folder.png (for directory icons)
 
 ### 3. Icon Naming Convention
+
 Icons should be named exactly as they appear in `iconUtils.ts`:
+
 - File extension maps to icon filename
 - Example: `.js` → `js.png`, `.py` → `py.png`
 - Use lowercase for all icon filenames
 
 ### 4. Verification
+
 After extracting icons:
+
 1. Reload the File Manager application
 2. Icons should now appear as PNG images instead of emojis
 3. Different file types should show their respective icons
@@ -48,9 +56,11 @@ After extracting icons:
 ## Current Implementation
 
 ### IconUtils.ts
+
 Located at: `client/utils/iconUtils.ts`
 
 **Main Function:**
+
 ```typescript
 getIconPath(extension: string | undefined, type: 'file' | 'folder'): string
 ```
@@ -58,6 +68,7 @@ getIconPath(extension: string | undefined, type: 'file' | 'folder'): string
 Returns the path to the icon PNG file for a given file extension and type.
 
 ### Used By
+
 - **FileCard Component**: Can be updated to display icon images instead of emoji icons
 - Future components that need file type icons
 

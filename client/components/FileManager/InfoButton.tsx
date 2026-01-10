@@ -59,9 +59,8 @@ export const InfoButton = () => {
             <div>
               <h3 className="font-semibold mb-2">🎯 Mục đích</h3>
               <p className="text-muted-foreground">
-                Cung cấp giải pháp quản lý tệp tin hiệu quả với giao diện
-                thân thiện, hỗ trợ tìm kiếm, sắp xếp và tổ chức tệp tin dễ
-                dàng.
+                Cung cấp giải pháp quản lý tệp tin hiệu quả với giao diện thân
+                thiện, hỗ trợ tìm kiếm, sắp xếp và tổ chức tệp tin dễ dàng.
               </p>
             </div>
 
