@@ -74,7 +74,11 @@ export const FileCard = ({
           }`}
         >
           {isFolder ? (
-            <div className="text-8xl">📁</div>
+            <img
+              src="/icons/folder.png"
+              alt="folder"
+              className="w-20 h-20 object-contain"
+            />
           ) : file.thumbnailUrl ? (
             <img
               src={file.thumbnailUrl}
@@ -82,7 +86,11 @@ export const FileCard = ({
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className={`text-5xl ${color}`}>{icon}</div>
+            <img
+              src={iconPath}
+              alt={file.extension}
+              className="w-20 h-20 object-contain"
+            />
           )}
 
           {/* Tooltip and Context Menu */}
