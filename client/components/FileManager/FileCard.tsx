@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { FileItem } from "@/types/fileManager";
 import {
   truncateFileName,
-  getFileIcon,
   formatFileSize,
   getFileType,
 } from "@/utils/fileUtils";
+import { getIconPath } from "@/utils/iconUtils";
 import { MoreVertical, MessageSquare } from "lucide-react";
 import {
   DropdownMenu,
