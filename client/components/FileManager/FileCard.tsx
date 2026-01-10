@@ -170,7 +170,7 @@ export const FileCard = ({
           <p
             className={`text-xs ${isFolder ? "text-blue-600 dark:text-blue-400 font-semibold" : "text-muted-foreground"}`}
           >
-            {isFolder ? "📂 Thư mục" : fileType}
+            {isFolder ? "Thư mục" : fileType}
           </p>
           <p
             className={`text-xs ${isFolder ? "text-blue-500 dark:text-blue-400" : "text-muted-foreground"}`}
