@@ -13,6 +13,7 @@ import {
   SearchBar,
   RenameDialog,
   CreateFolderDialog,
+  InfoButton,
 } from "./index";
 import { showSuccessToast, showErrorToast } from "@/utils/toastUtils";
 
