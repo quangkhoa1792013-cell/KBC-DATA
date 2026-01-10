@@ -180,11 +180,14 @@ export const FileManager = () => {
 
       {/* Main Content - 60% */}
       <div className="flex-1 flex flex-col">
-        {/* Breadcrumbs */}
-        <Breadcrumbs
-          items={breadcrumbs}
-          onNavigate={fileManager.navigateToFolder}
-        />
+        {/* Header with Breadcrumbs and Info Button */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background">
+          <Breadcrumbs
+            items={breadcrumbs}
+            onNavigate={fileManager.navigateToFolder}
+          />
+          <InfoButton />
+        </div>
 
         {/* Search & Sort */}
         <SearchBar
