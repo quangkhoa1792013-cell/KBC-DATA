@@ -154,7 +154,7 @@ export const Sidebar = ({
     <div className="flex flex-col h-full bg-sidebar border-r border-sidebar-border">
       {/* Header */}
       <div className="p-3 border-b border-sidebar-border">
-        <h2 className="text-sm font-bold text-sidebar-foreground mb-3">📂 Tệp tin</h2>
+        <h2 className="text-sm font-bold text-sidebar-foreground mb-3">📂 Kinh Bắc Data</h2>
         <FileUpload onFileSelect={onUploadFile} />
         <Button
           onClick={onCreateFolder}
