@@ -7,3 +7,4 @@ export { SearchBar } from './SearchBar';
 export { FileUpload } from './FileUpload';
 export { RenameDialog } from './RenameDialog';
 export { CreateFolderDialog } from './CreateFolderDialog';
+export { InfoButton } from './InfoButton';
