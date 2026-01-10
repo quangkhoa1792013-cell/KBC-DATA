@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 interface FileCardProps {
-  file: FileItem;
+  file: FileItem; 
   selected: boolean;
   onSelect: (fileId: string) => void;
   onDoubleClick: (fileId: string) => void;
