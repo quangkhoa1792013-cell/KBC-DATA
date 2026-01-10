@@ -8,7 +8,7 @@ interface BreadcrumbsProps {
 
 export const Breadcrumbs = ({ items, onNavigate }: BreadcrumbsProps) => {
   return (
-    <div className="flex items-center gap-1 px-4 py-3 bg-background border-b border-border">
+    <div className="flex items-center gap-1">
       {items.map((item, index) => (
         <div key={item.id || 'root'} className="flex items-center gap-1">
           {index > 0 && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
